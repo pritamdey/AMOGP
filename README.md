@@ -137,35 +137,20 @@ fit <- run_amogp_pipeline(
 The function returns a list called out with the following components:
 
 -   train_data: The input training dataset (same structure as provided in the data argument).
-
 -   test_data: The input test dataset if provided; otherwise NULL.
-
 -   has_test: Logical flag indicating whether test data was supplied.
-
 -   dim0: Latent dimension used in Stage 1.
-
 -   stage1_iter: Number of MCMC iterations used in Stage 1.
-
 -   stage1_burn_in: Number of burn-in iterations used in Stage 1.
-
 -   stage2_n_mcmc: Number of MCMC iterations used in Stage 2.
-
 -   stage2_burn_in: Number of burn-in iterations used in Stage 2.
-
 -   stage2_thin: Thinning interval used in Stage 2.
-
 -   stage2_n_keep_use: Number of posterior samples retained for prediction and metric computation.
-
 -   seed: Random seed used for the run.
-
 -   n_cores: Number of cores used for parallel computation.
-
 -   uhat_train_list: List of length P (number of subnetworks). Each element is an n × dim0 matrix of latent coordinates from Stage 1 for the training data.
-
 -   uhat_test_list: Same as above but for test data, if provided; otherwise NULL.
-
 -   stage2_results: List of length P. Each element contains the full Stage 2 fit for a subnetwork on the training data. Each fit object typically includes:
-
     -   posterior samples of model parameters
     -   posterior samples of latent functions
     -   predictive summaries
@@ -174,14 +159,11 @@ The function returns a list called out with the following components:
     -   in-sample predictive metrics
 
 -   stage2_test_results: List of length P. Each element contains test-set prediction results for the corresponding subnetwork. Includes:
-
     -   predictive draws (opp_mat)
     -   predicted mean response
     -   GP-based network effect for test subjects
     -   computed predictive metrics for test data
-
 If no test data is provided, this is empty or NULL.
-
 -   metrics: A data frame combining results across all subnetworks and samples. Each row corresponds to one subnetwork and one sample type (train or test). Columns include:
     -   subnetwork: identifier for the subnetwork
     -   sample: “train” or “test”
